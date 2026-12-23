@@ -26,7 +26,7 @@ self.addEventListener('install', function(e) {
 
 self.addEventListener('activate', function(e) {
   e.waitUntil(caches.keys().then(function(names) {
-    return Promise.all(names.filter(function(n) { return n !== CACHE_NAME; }).map(function(n) { return caches.delete(n); }));
+    return Promise.all(names.filter(function(n) { return n.indexOf('scripthunt-') === 0 && n !== CACHE_NAME; }).map(function(n) { return caches.delete(n); }));
   }));
   self.clients.claim();
 });
